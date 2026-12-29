@@ -67,6 +67,8 @@
   .btn:focus-visible,.opt:focus-visible,.hot:focus-visible,.item:focus-visible{outline:3px solid rgba(198,161,91,.75);outline-offset:2px}
 
   /* hotspot scene */
+  .scene-art{position:absolute;inset:0}
+  .scene-art svg{width:100%;height:100%;display:block}
   .scene{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#e9dfcd,#f6efe2);height:280px}
   .hot{position:absolute;width:34px;height:34px;border-radius:50%;border:2px dashed var(--maroon);background:rgba(122,31,43,.08);
     cursor:pointer;transition:.15s;font-size:0}
@@ -219,6 +221,29 @@
     dSub.textContent = 'المتدرب يدوّر على المخاطر في مشهد، وكل ضغطة بتطلع تفسير.';
     var scene = document.createElement('div');
     scene.className = 'scene';
+    var art = document.createElement('div');
+    art.className = 'scene-art';
+    art.innerHTML = '<svg viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden="true">' +
+      '<rect x="0" y="300" width="800" height="100" fill="#ded0b8"/>' +
+      '<rect x="60" y="196" width="250" height="14" rx="4" fill="#8a6b4a"/>' +
+      '<rect x="80" y="210" width="12" height="92" fill="#8a6b4a"/>' +
+      '<rect x="278" y="210" width="12" height="92" fill="#8a6b4a"/>' +
+      '<rect x="128" y="150" width="112" height="46" rx="4" fill="#3f4a55"/>' +
+      '<rect x="176" y="196" width="16" height="6" fill="#3f4a55"/>' +
+      '<rect x="96" y="168" width="18" height="28" rx="3" fill="#c9b48d"/>' +
+      '<rect x="330" y="120" width="120" height="8" rx="3" fill="#8a6b4a"/>' +
+      '<rect x="330" y="164" width="120" height="8" rx="3" fill="#8a6b4a"/>' +
+      '<rect x="338" y="112" width="20" height="56" fill="#b08a5e"/>' +
+      '<rect x="386" y="112" width="20" height="56" fill="#b08a5e"/>' +
+      '<rect x="434" y="112" width="20" height="56" fill="#b08a5e"/>' +
+      '<path d="M520 300 q40 -30 90 -6 q30 14 70 -4" fill="none" stroke="#5b5148" stroke-width="5" stroke-linecap="round"/>' +
+      '<rect x="640" y="268" width="86" height="34" rx="6" fill="#6f6255"/>' +
+      '<rect x="612" y="200" width="14" height="70" fill="#6f6255"/>' +
+      '<circle cx="619" cy="196" r="9" fill="#6f6255"/>' +
+      '<rect x="700" y="150" width="56" height="120" rx="6" fill="#c2ad8c"/>' +
+      '<rect x="716" y="176" width="24" height="70" rx="3" fill="#e6dcc8"/>' +
+      '</svg>';
+    scene.appendChild(art);
     var spots = [
       {x:14, y:22, ok:true, msg:'كوباية قهوة على حرف المكتب — احتمال انسكاب على الكهرباء.'},
       {x:52, y:14, ok:true, msg:'سلك عريان ممتد في الممر — خطر تعثّر.'},
