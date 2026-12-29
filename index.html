@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة قوالب تفاعلية — ستة نماذج شغالة</title>
+<meta name="description" content="مكتبة قوالب موديولات تفاعلية: نقاط ساخنة، تصنيف، سيناريو قرار، مطابقة، سؤال بتغذية راجعة، وخطوات — كل قالب شغال جوّه الصفحة.">
+<style>
+  :root{
+    --cream:#faf5ec; --cream-2:#f3e9d8; --ink:#241a1c; --muted:#6f5f5a; --line:#e6d9c6;
+    --maroon:#7a1f2b; --gold:#c6a15b; --gold-soft:#e6d3a8; --white:#fffdf8;
+    --ok:#2f8f5b; --bad:#b4453f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-size:16.5px;line-height:1.8;
+    font-family:"Segoe UI","Noto Naskh Arabic","Dubai","Sakkal Majalla",Tahoma,Arial,sans-serif}
+  a{color:var(--maroon)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3,h4{margin:0;line-height:1.35}
+  .bar{position:sticky;top:0;z-index:30;background:rgba(250,245,236,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  .bar-in{max-width:1120px;margin:0 auto;padding:11px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:.95rem}
+  header.hero{padding:50px 0 32px;background:
+    radial-gradient(700px 300px at 85% -12%,rgba(198,161,91,.3),transparent 62%),
+    radial-gradient(500px 260px at 0 110%,rgba(122,31,43,.1),transparent 60%)}
+  .kicker{color:var(--gold);font-weight:800;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+  header.hero h1{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:14px}
+  header.hero p{color:#4c3d39;max-width:44em;margin:0}
+  section{padding:38px 0;border-top:1px solid var(--line)}
+  .sec-head{max-width:44em;margin-bottom:20px}
+  .sec-head h2{font-size:clamp(1.3rem,2.4vw,1.8rem);margin-bottom:8px}
+  .sec-head p{color:var(--muted);margin:0;font-size:.94rem}
+
+  .lib{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media (max-width:900px){.lib{grid-template-columns:1fr 1fr}}
+  @media (max-width:620px){.lib{grid-template-columns:1fr}}
+  .tpl{
+    background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;
+    font-family:inherit;text-align:start;color:inherit;transition:.18s;display:flex;flex-direction:column;gap:8px
+  }
+  .tpl:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .tpl.on{border-color:var(--maroon);box-shadow:0 0 0 2px rgba(122,31,43,.13)}
+  .tpl .ic{width:36px;height:36px;border-radius:10px;background:var(--cream-2);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--maroon)}
+  .tpl b{font-size:.98rem}
+  .tpl span{font-size:.82rem;color:var(--muted)}
+  .tpl .use{font-size:.74rem;color:var(--gold);font-weight:700;margin-top:auto}
+
+  .stagebox{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px}
+  .stagebox h3{font-size:1.1rem;color:var(--maroon);margin-bottom:4px}
+  .stagebox .sub{font-size:.86rem;color:var(--muted);margin-bottom:16px}
+  .panel-demo{min-height:240px}
+
+  /* shared demo bits */
+  .qbox{background:var(--cream-2);border-radius:12px;padding:16px}
+  .qbox .q{font-weight:700;margin-bottom:12px}
+  .opt{display:block;width:100%;text-align:start;background:var(--white);border:1.5px solid var(--line);border-radius:10px;
+    padding:10px 14px;font-family:inherit;font-size:.92rem;margin-bottom:8px;cursor:pointer;transition:.15s;color:inherit}
+  .opt:hover{border-color:var(--gold)}
+  .opt.right{border-color:var(--ok);background:#eaf6ee;color:#1c5b39;font-weight:700}
+  .opt.wrong{border-color:var(--bad);background:#fbeceb;color:#7d2b27}
+  .fb{font-size:.88rem;color:#4c3d39;min-height:2.4em;margin-top:8px}
+  .rowbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .btn{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:9px 18px;font-family:inherit;font-size:.86rem;
+    font-weight:700;cursor:pointer;border:1px solid transparent;transition:.15s}
+  .btn-main{background:var(--maroon);color:#fff}
+  .btn-line{background:transparent;color:var(--maroon);border-color:var(--maroon)}
+  .btn:focus-visible,.opt:focus-visible,.hot:focus-visible,.item:focus-visible{outline:3px solid rgba(198,161,91,.75);outline-offset:2px}
+
+  /* hotspot scene */
+  .scene{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#e9dfcd,#f6efe2);height:280px}
+  .hot{position:absolute;width:34px;height:34px;border-radius:50%;border:2px dashed var(--maroon);background:rgba(122,31,43,.08);
+    cursor:pointer;transition:.15s;font-size:0}
+  .hot:hover{background:rgba(122,31,43,.2)}
+  .hot.found{background:var(--ok);border-color:var(--ok);border-style:solid}
+  .hot.found::after{content:"✓";color:#fff;font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center;height:100%}
+  .scene .hintbar{position:absolute;inset-inline:12px;bottom:12px;background:rgba(255,253,248,.92);border-radius:8px;padding:8px 12px;font-size:.82rem}
+
+  /* sort demo */
+  .items{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .item{background:var(--white);border:1.5px solid var(--line);border-radius:9px;padding:8px 14px;font-family:inherit;font-size:.88rem;cursor:pointer;transition:.15s}
+  .item:hover{border-color:var(--gold)}
+  .item.sel{border-color:var(--maroon);box-shadow:0 0 0 2px rgba(122,31,43,.15)}
+  .buckets{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .bucket{border:1.5px dashed var(--line);border-radius:12px;padding:12px;min-height:110px}
+  .bucket h4{font-size:.84rem;margin-bottom:8px;color:var(--muted)}
+  .bucket .placed{font-size:.82rem;background:var(--cream-2);border-radius:7px;padding:5px 9px;margin-bottom:6px}
+
+  /* match */
+  .match{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .mcol{display:flex;flex-direction:column;gap:8px}
+  .mbtn{background:var(--white);border:1.5px solid var(--line);border-radius:9px;padding:9px 12px;font-family:inherit;font-size:.86rem;cursor:pointer;text-align:start;color:inherit}
+  .mbtn.sel{border-color:var(--maroon)}
+  .mbtn.done{border-color:var(--ok);background:#eaf6ee;color:#1c5b39}
+
+  /* steps */
+  .steps{border-radius:12px;background:var(--cream-2);padding:16px}
+  .steps .dotrow{display:flex;gap:6px;margin-bottom:14px}
+  .steps .dotrow i{height:6px;flex:1;border-radius:99px;background:#e2d6c3;display:block}
+  .steps .dotrow i.on{background:var(--maroon)}
+  .steps h4{font-size:1rem;margin-bottom:6px;color:var(--maroon)}
+  .steps p{font-size:.9rem;margin:0 0 12px;color:#4c3d39}
+  .spec{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+  @media (max-width:760px){.spec{grid-template-columns:1fr}}
+  .spec div{background:var(--cream-2);border-radius:10px;padding:12px 14px;font-size:.85rem}
+  .spec b{display:block;color:var(--maroon);margin-bottom:4px;font-size:.8rem}
+  footer{background:var(--ink);color:#a99c93;font-size:.82rem;padding:24px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  footer a{color:var(--gold-soft);text-decoration:none}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="10" fill="#7a1f2b"/>
+        <path d="M12 29V17a8 8 0 0 1 16 0v12" fill="none" stroke="#c6a15b" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M14 29h4v-5h4v-5h4v-5" fill="none" stroke="#faf5ec" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      مكتبة القوالب
+    </div>
+    <span style="font-size:.78rem;color:var(--muted)">٦ قوالب · كلها شغالة</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">قوالب قابلة للاختيار</div>
+    <h1>ستة قوالب تفاعلية — جرّبها قبل ما تختار</h1>
+    <p>كل قالب هنا شغّال جوّه الصفحة: بتضغط عليه وبتجرّبه زي المتدرب بالظبط. المكتبة دي بتخلّي العميل يختار نموذج التفاعل بنفسه، بدل ما يوصف اللي عايزه بالكلام.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>اختار قالب</h2>
+      <p>كل قالب مناسب لنوع محتوى مختلف — والاختيار بيحدد شكل التدريب مش شكله البصري بس.</p>
+    </div>
+    <div class="lib" id="lib"></div>
+    <div class="stagebox">
+      <h3 id="dTitle">—</h3>
+      <div class="sub" id="dSub">—</div>
+      <div class="panel-demo" id="demo"></div>
+      <div class="spec" id="spec"></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>إزاي بتتخصّص</h2>
+      <p>كل قالب مبني كوحدة مستقلة: البيانات (المحتوى) منفصلة عن التفاعل (السلوك). يعني نفس القالب بيتستخدم في أي موضوع بتغيير المحتوى فقط.</p>
+    </div>
+    <div class="spec">
+      <div><b>المحتوى</b>مصفوفة عناصر: نص، إجابة صح، تفسير. مش متشابك مع التصميم.</div>
+      <div><b>السلوك</b>نفس منطق التفاعل (اختيار، تصنيف، مطابقة) في كل نسخة.</div>
+      <div><b>التغذية الراجعة</b>إلزامية: مفيش قالب بيقبل إجابة من غير تفسير.</div>
+      <div><b>الوصول</b>كل عنصر تفاعلي زرار حقيقي، بيتنقّل بالكيبورد، وفيه حالة تركيز واضحة.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> مكتبة القوالب — فاطمة عبد الفتاح.</span>
+    <span><a href="https://github.com/karoura00-lab" target="_blank" rel="noopener">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var TPL = [
+    {id:'hot', ic:'◉', t:'نقاط ساخنة', s:'المتدرب يلاقي العناصر في مشهد', use:'مناسب لـ: السلامة، واجهات الأنظمة، قراءة مخطط'},
+    {id:'sort', ic:'⇄', t:'تصنيف', s:'يوزّع العناصر على سلال', use:'مناسب لـ: آمن/غير آمن، صح/غلط، أولوية'},
+    {id:'branch', ic:'⑂', t:'سيناريو قرار', s:'قرارات متسلسلة بنهايات مختلفة', use:'مناسب لـ: خدمة العملاء، الاستجابة للطوارئ'},
+    {id:'match', ic:'⤧', t:'مطابقة', s:'يوصّل كل عنصر بقاعده', use:'مناسب لـ: سياسات، مصطلحات، قواعد'},
+    {id:'quiz', ic:'?', t:'سؤال بتغذية راجعة', s:'إجابة واحدة مع تفسير', use:'مناسب لـ: اختبارات قصيرة ومفاهيم'},
+    {id:'steps', ic:'▤', t:'خطوات متتابعة', s:'تنقّل بين خطوات مرتّبة', use:'مناسب لـ: إجراءات، عمليات، خط زمني'}
+  ];
+  var lib = document.getElementById('lib'), demo = document.getElementById('demo');
+  var dTitle = document.getElementById('dTitle'), dSub = document.getElementById('dSub'), spec = document.getElementById('spec');
+  var current = null;
+
+  TPL.forEach(function(t, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tpl' + (i === 0 ? ' on' : '');
+    b.innerHTML = '<span class="ic">' + t.ic + '</span><b>' + t.t + '</b><span>' + t.s + '</span><span class="use">' + t.use + '</span>';
+    b.addEventListener('click', function(){
+      Array.prototype.forEach.call(lib.children, function(c){ c.classList.remove('on'); });
+      b.classList.add('on');
+      open(t.id);
+    });
+    lib.appendChild(b);
+  });
+
+  function specHtml(pairs){
+    spec.innerHTML = pairs.map(function(p){ return '<div><b>' + p[0] + '</b>' + p[1] + '</div>'; }).join('');
+  }
+
+  function open(id){
+    current = id;
+    demo.innerHTML = '';
+    if (id === 'hot') return hot();
+    if (id === 'sort') return sort();
+    if (id === 'branch') return branch();
+    if (id === 'match') return match();
+    if (id === 'quiz') return quiz();
+    return steps();
+  }
+
+  /* 1. hotspot */
+  function hot(){
+    dTitle.textContent = 'نقاط ساخنة — لاقي ٣ مخاطر';
+    dSub.textContent = 'المتدرب يدوّر على المخاطر في مشهد، وكل ضغطة بتطلع تفسير.';
+    var scene = document.createElement('div');
+    scene.className = 'scene';
+    var spots = [
+      {x:14, y:22, ok:true, msg:'كوباية قهوة على حرف المكتب — احتمال انسكاب على الكهرباء.'},
+      {x:52, y:14, ok:true, msg:'سلك عريان ممتد في الممر — خطر تعثّر.'},
+      {x:78, y:62, ok:true, msg:'مشترك كهرباء محمّل فوق طاقته.'},
+      {x:30, y:70, ok:false, msg:'كرسي مرتّب — مفيش خطر هنا.'},
+      {x:64, y:38, ok:false, msg:'شاشة مطفية — مفيش خطر.'}
+    ];
+    var found = 0;
+    var bar = document.createElement('div');
+    bar.className = 'hintbar';
+    bar.textContent = 'دوّر على ٣ مخاطر…';
+    spots.forEach(function(sp){
+      var h = document.createElement('button');
+      h.type = 'button';
+      h.className = 'hot';
+      h.style.insetInlineStart = sp.x + '%';
+      h.style.top = sp.y + '%';
+      h.setAttribute('aria-label', 'نقطة قابلة للفحص');
+      h.addEventListener('click', function(){
+        if (h.classList.contains('found')) return;
+        if (sp.ok) { h.classList.add('found'); found++; bar.textContent = sp.msg + '  (' + found + '/3)'; }
+        else { bar.textContent = sp.msg; }
+        if (found === 3) bar.textContent = 'خلصت — لقيت التلات مخاطر. ده اللي بيقيسه القالب: التمييز مش الحفظ.';
+      });
+      scene.appendChild(h);
+    });
+    scene.appendChild(bar);
+    demo.appendChild(scene);
+    specHtml([['الاستخدام','جولة تفتيش أو مشهد فيه أخطاء متعمّدة'],['التغذية الراجعة','لكل نقطة: تفسير الخطر أو سبب إنه سليم'],['القياس','عدد المخاطر المكتشفة + الضغطات الغلط']]);
+  }
+
+  /* 2. sort */
+  function sort(){
+    dTitle.textContent = 'تصنيف — آمن ولا خطر؟';
+    dSub.textContent = 'تختار العنصر وتضغط السلة المناسبة. كل وضع بيطلع تفسير.';
+    var items = [
+      {t:'لحم متسيح في التلاجة', b:'bad', why:'التسيح في التلاجة بيوزّع البكتيريا على الرفوف.'},
+      {t:'تغطية الأكل قبل التخزين', b:'good', why:'التغطية بتمنع التلوث المتبادل.'},
+      {t:'سكينة تقطيع خضار على لوح اللحمة', b:'bad', why:'لوح واحد للحوم والخضار = تلوث متبادل.'},
+      {t:'قياس حرارة الطهي', b:'good', why:'الحرارة هي الدليل، مش اللون.'}
+    ];
+    var wrap = document.createElement('div');
+    var list = document.createElement('div'); list.className = 'items';
+    var buckets = document.createElement('div'); buckets.className = 'buckets';
+    var left = document.createElement('div'); left.className = 'bucket';
+    left.innerHTML = '<h4>آمن ✓</h4>';
+    var right = document.createElement('div'); right.className = 'bucket';
+    right.innerHTML = '<h4>خطر ✕</h4>';
+    var sel = null, done = 0;
+    items.forEach(function(it){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'item'; b.textContent = it.t;
+      b.addEventListener('click', function(){
+        Array.prototype.forEach.call(list.children, function(c){ c.classList.remove('sel'); });
+        b.classList.add('sel'); sel = {el:b, data:it};
+      });
+      list.appendChild(b);
+    });
+    function place(target, key){
+      if (!sel) { return; }
+      var ok = sel.data.b === key;
+      var p = document.createElement('div');
+      p.className = 'placed';
+      p.textContent = sel.data.t + (ok ? ' — صح. ' : ' — مش دقيق. ') + sel.data.why;
+      target.appendChild(p);
+      sel.el.disabled = true;
+      sel.el.style.opacity = .45;
+      sel = null; done++;
+      if (done === items.length) {
+        var end = document.createElement('div');
+        end.className = 'fb';
+        end.textContent = 'خلصت التصنيف. القالب بيسمح بالتصحيح الفوري بدل ما يستنى نهاية التمرين.';
+        wrap.appendChild(end);
+      }
+    }
+    left.addEventListener('click', function(){ place(left, 'good'); });
+    right.addEventListener('click', function(){ place(right, 'bad'); });
+    buckets.appendChild(left); buckets.appendChild(right);
+    wrap.appendChild(list); wrap.appendChild(buckets);
+    demo.appendChild(wrap);
+    specHtml([['الاستخدام','تمييز حالات: آمن/خطر، صح/غلط، أولوية عالية/منخفضة'],['التفاعل','اختيار عنصر ← اختيار سلة (بيشتغل بالكيبورد)'],['التغذية الراجعة','تفسير لكل عنصر بعد التصنيف']]);
+  }
+
+  /* 3. branch */
+  function branch(){
+    dTitle.textContent = 'سيناريو قرار — عميل غاضب';
+    dSub.textContent = 'كل قرار بيغيّر اللي بعده. في الآخر بتشوف نتيجة المسار.';
+    var nodes = {
+      start:{q:'عميل بيقول بصوت عالي: «أنا مستني نص ساعة، ده مش خدمة». أول حاجة تعملها؟',
+        opts:[{t:'تردّ بهدوء وتعتذر عن الانتظار', n:'calm', ok:true},
+              {t:'توضّح إن التأخير مش بسببك', n:'defend', ok:false}]},
+      calm:{q:'هدا شوية. بيقول: «أنا مش عايز اعتذار، عايز حل».',
+        opts:[{t:'تسأله عن المشكلة المحددة اللي محتاج حلها', n:'solve', ok:true},
+              {t:'تقول له إن الشكوى بتتقدم لمكان تاني', n:'end2', ok:false}]},
+      defend:{q:'صوته على شوية: «يعني أنا الغلطان؟»',
+        opts:[{t:'توقف وتقول: «معاك حق أزعل، خلّينا نحل»', n:'calm', ok:true},
+              {t:'تكمل شرح إنك مش مسؤول', n:'end3', ok:false}]},
+      solve:{q:'وضّح المشكلة. دلوقتي عندك حلين.',
+        opts:[{t:'تنفّذ الحل فورًا وتأكد إنه اتحل', n:'end1', ok:true},
+              {t:'تسجّل الشكوى وتقوله حد هيتواصل', n:'end2', ok:false}]},
+      end1:{end:'مسار صح: هدوء ← سؤال ← حل فوري. العميل خرج راضي، والموقف مكنش محتاج تصعيد.'},
+      end2:{end:'مسار متوسط: اتحل إجرائيًا، بس العميل حس إنه اتحوّل لمكان تاني. التصعيد كان ممكن يتفادى بسؤال واحد.'},
+      end3:{end:'مسار غلط: الدفاع عن النفس زوّد الغضب. القاعدة: الاعتراف بالمشاعر قبل شرح الموقف.'}
+    };
+    var cur = 'start', path = [];
+    function render(){
+      demo.innerHTML = '';
+      var n = nodes[cur];
+      var box = document.createElement('div'); box.className = 'qbox';
+      if (n.end) {
+        box.innerHTML = '<div class="q">نهاية المسار</div><div class="fb">' + n.end + '</div>';
+        var again = document.createElement('button');
+        again.type = 'button'; again.className = 'btn btn-line'; again.textContent = 'من الأول';
+        again.addEventListener('click', function(){ cur = 'start'; path = []; render(); });
+        box.appendChild(again);
+      } else {
+        box.innerHTML = '<div class="q">' + n.q + '</div>';
+        n.opts.forEach(function(o){
+          var b = document.createElement('button');
+          b.type = 'button'; b.className = 'opt'; b.textContent = o.t;
+          b.addEventListener('click', function(){ path.push(o.ok); cur = o.n; render(); });
+          box.appendChild(b);
+        });
+      }
+      demo.appendChild(box);
+      var trail = document.createElement('div');
+      trail.className = 'fb';
+      trail.textContent = path.length ? ('مسارك: ' + path.map(function(v){ return v ? '✓' : '✕'; }).join(' ← ')) : '';
+      demo.appendChild(trail);
+    }
+    render();
+    specHtml([['الاستخدام','مواقف فيها قرارات متسلسلة، مش سؤال واحد'],['التفاعل','شجرة قرارات بنهايات مختلفة حسب المسار'],['التغذية الراجعة','تفسير في النهاية مبني على المسار كله']]);
+  }
+
+  /* 4. match */
+  function match(){
+    dTitle.textContent = 'مطابقة — نوع البيانات وقاعدة التعامل';
+    dSub.textContent = 'تختار عنصر من الشمال وبعده قاعدته من اليمين.';
+    var pairs = [
+      {l:'رقم الهوية', r:'تشفير عند التخزين + وصول محدود'},
+      {l:'سجل مكالمة عميل', r:'احتفاظ محدّد بمدة، وحذف بعدها'},
+      {l:'كلمة سر', r:'تخزين مُهشّم فقط، مش نص صريح'},
+      {l:'بريد عمل', r:'مشاركة داخلية بحسب الحاجة'}
+    ];
+    var wrap = document.createElement('div'); wrap.className = 'match';
+    var cl = document.createElement('div'); cl.className = 'mcol';
+    var cr = document.createElement('div'); cr.className = 'mcol';
+    var picked = null, done = 0;
+    pairs.forEach(function(p){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'mbtn'; b.textContent = p.l;
+      b.addEventListener('click', function(){
+        if (b.classList.contains('done')) return;
+        Array.prototype.forEach.call(cl.children, function(c){ c.classList.remove('sel'); });
+        b.classList.add('sel'); picked = {el:b, p:p};
+      });
+      cl.appendChild(b);
+    });
+    pairs.slice().reverse().forEach(function(p){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'mbtn'; b.textContent = p.r;
+      b.addEventListener('click', function(){
+        if (!picked || b.classList.contains('done')) return;
+        if (picked.p === p) {
+          b.classList.add('done'); picked.el.classList.add('done'); picked.el.classList.remove('sel');
+          picked = null; done++;
+        } else {
+          b.style.borderColor = 'var(--bad)';
+          setTimeout(function(){ b.style.borderColor = ''; }, 700);
+        }
+      });
+      cr.appendChild(b);
+    });
+    wrap.appendChild(cl); wrap.appendChild(cr);
+    demo.appendChild(wrap);
+    var fb = document.createElement('div'); fb.className = 'fb';
+    fb.textContent = 'لما تخلّص الأربع، القالب بيعرض ملخص. الاختيار الغلط مش بيقفل التمرين — بيرجّعك تحاول.';
+    demo.appendChild(fb);
+    specHtml([['الاستخدام','ربط مفهوم بقاعدة أو مصطلح بتعريف'],['التفاعل','اختيار من العمودين بالتبادل'],['التغذية الراجعة','رفض فوري للمطابقة الغلط بدون كشف الإجابة']]);
+  }
+
+  /* 5. quiz */
+  function quiz(){
+    dTitle.textContent = 'سؤال بتغذية راجعة';
+    dSub.textContent = 'إجابة واحدة، وتفسير بيشرح ليه الباقي غلط.';
+    var box = document.createElement('div'); box.className = 'qbox';
+    box.innerHTML = '<div class="q">موظف استلم إيميل من «الدعم الفني» بيطلب بيانات الدخول لتحديث النظام. الإجراء الصح؟</div>';
+    var opts = [
+      {t:'يبعت البيانات، المرسل داخلي', ok:false, why:'اسم المرسل مش دليل. المهاجم بيتنكّر في هيئة قسم داخلي.'},
+      {t:'يتحقق من الطلب بقناة تانية قبل أي إجراء', ok:true, why:'أي طلب بيانات دخول بيتأكد بقناة تانية — ده الإجراء الوحيد اللي بيقفل الهجوم.'},
+      {t:'يفتح اللينك في الرسالة ويشوف', ok:false, why:'فتح اللينك ممكن يسجّل الجهاز أو يسرق الجلسة قبل ما يقرر.'}
+    ];
+    var fb = document.createElement('div'); fb.className = 'fb';
+    var answered = false;
+    opts.forEach(function(o){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.textContent = o.t;
+      b.addEventListener('click', function(){
+        if (answered) return;
+        answered = true;
+        b.classList.add(o.ok ? 'right' : 'wrong');
+        fb.textContent = (o.ok ? '✓ ' : '✕ ') + o.why;
+        Array.prototype.forEach.call(box.querySelectorAll('.opt'), function(x){
+          if (x !== b && x.textContent === opts.filter(function(z){ return z.ok; })[0].t) x.classList.add('right');
+        });
+      });
+      box.appendChild(b);
+    });
+    box.appendChild(fb);
+    demo.appendChild(box);
+    specHtml([['الاستخدام','تقييم مفهوم واحد أو موقف'],['التفاعل','اختيار واحد ثم إظهار التفسير'],['التغذية الراجعة','تفسير لكل خيار، مش بس الصح']]);
+  }
+
+  /* 6. steps */
+  function steps(){
+    dTitle.textContent = 'خطوات متتابعة — أول ٦٠ ثانية';
+    dSub.textContent = 'كل خطوة بشاشة واحدة: إيه اللي تعمله، وليه.';
+    var S = [
+      {h:'١. اتأكد إن المكان آمن', p:'قبل أي إسعاف: مفيش خطر عليك انت. مسعف مصاب = مصابين اتنين.'},
+      {h:'٢. نادي على الشخص', p:'صوت عالي وسؤال واضح: «إنت كويس؟» — الرد أو الحركة بيحددوا الخطوة الجاية.'},
+      {h:'٣. اطلب المساعدة', p:'حدد شخص بعينه: «انت، اتصل بالإسعاف». الطلب العام محدش بينفذه.'},
+      {h:'٤. افتح مجرى الهوا', p:'لو مش بيتنفس: افتح مجرى الهوا بحركة الرأس والذقن، وشوف الصدر بيطلع وينزل.'},
+      {h:'٥. التنفس والضغط', p:'لو مفيش تنفس: ابدأ الضغطات في نفس المكان اللي انت فيه — مش لازم تنقل الشخص.'},
+      {h:'٦. سجّل وبلّغ', p:'سجّل الوقت والإجراءات وبلّغ فريق السلامة — السجل بيساعد الفريق الطبي بعد كده.'}
+    ];
+    var i = 0;
+    var box = document.createElement('div'); box.className = 'steps';
+    function render(){
+      box.innerHTML = '';
+      var dots = document.createElement('div'); dots.className = 'dotrow';
+      S.forEach(function(_, k){ var d = document.createElement('i'); if (k <= i) d.className = 'on'; dots.appendChild(d); });
+      box.appendChild(dots);
+      var h = document.createElement('h4'); h.textContent = S[i].h; box.appendChild(h);
+      var p = document.createElement('p'); p.textContent = S[i].p; box.appendChild(p);
+      var row = document.createElement('div'); row.className = 'rowbtns';
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.className = 'btn btn-line'; prev.textContent = 'السابق';
+      prev.disabled = i === 0; prev.style.opacity = i === 0 ? .5 : 1;
+      prev.addEventListener('click', function(){ if (i > 0) { i--; render(); } });
+      var next = document.createElement('button');
+      next.type = 'button'; next.className = 'btn btn-main'; next.textContent = i === S.length - 1 ? 'خلصت' : 'التالي';
+      next.addEventListener('click', function(){
+        if (i < S.length - 1) { i++; render(); }
+        else { box.querySelector('p').textContent = 'خلصت الخطوات الستة. في النسخة الكاملة بيتضاف سؤال في الآخر على ترتيب الخطوات.'; }
+      });
+      row.appendChild(next); row.appendChild(prev);
+      box.appendChild(row);
+    }
+    render();
+    demo.appendChild(box);
+    specHtml([['الاستخدام','إجراء متسلسل أو خط زمني'],['التفاعل','تنقّل بين خطوات، خطوة واحدة في كل شاشة'],['التغذية الراجعة','شرح «ليه» في كل خطوة، مش الأمر بس']]);
+  }
+
+  open('hot');
+  document.getElementById('y').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
